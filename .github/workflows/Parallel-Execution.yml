@@ -1,0 +1,28 @@
+name: Parallel Jobs
+
+on: push
+
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: HTML Check
+        run: echo "HTML Checking"
+
+  css:
+    runs-on: ubuntu-latest
+    steps:
+      - name: CSS Check
+        run: echo "CSS Checking"
+
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - name: JS Check
+        run: echo "JavaScript Checking"
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Python Check
+        run: echo "Python Checking"
