@@ -1,0 +1,27 @@
+name: Multiple Sequential Jobs
+
+on: push
+
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "HTML Checking"
+
+  css:
+    needs: html
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "CSS Checking"
+
+  javascript:
+    needs: css
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "JavaScript Checking"
+
+  final:
+    needs: [html, css, javascript]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "All Jobs Completed"
